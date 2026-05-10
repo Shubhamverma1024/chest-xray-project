@@ -1,0 +1,20 @@
+import tensorflow as tf
+import os
+
+def load_data(data_path, img_size, batch_size):
+
+    train_ds = tf.keras.preprocessing.image_dataset_from_directory(
+        os.path.join(data_path, "train"),
+        image_size=(img_size, img_size),
+        batch_size=batch_size,
+        label_mode="categorical"
+    )
+
+    val_ds = tf.keras.preprocessing.image_dataset_from_directory(
+        os.path.join(data_path, "val"),
+        image_size=(img_size, img_size),
+        batch_size=batch_size,
+        label_mode="categorical"
+    )
+
+    return train_ds, val_ds
